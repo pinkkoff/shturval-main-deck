@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Штурвал – предпросмотр PR</title>
+<style>
+body{margin:0;background:#101315;color:#eee;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
+header{padding:9px 16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+a{color:#1cf2de}
+iframe{flex:1;border:0;width:100%}
+</style>
+<header><b id="info">Загружаем презентацию…</b><a id="link" hidden>Открыть PR</a><a href="./" target="_blank" rel="noopener">Основная версия</a></header>
+<iframe title="Предложенные изменения" sandbox="allow-scripts allow-downloads" allowfullscreen></iframe>
+<script>
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const number = params.get('pr');
+  const repo = 'pinkkoff/shturval-main-deck';
+  const info = document.querySelector('#info');
+  const link = document.querySelector('#link');
+  const frame = document.querySelector('iframe');
+  if (!/^[1-9]\d*$/.test(number)) {
+    info.textContent = 'Укажи номер PR в адресе, например ?pr=1';
+    return;
+  }
+  link.href = 'https://github.com/' + repo + '/pull/' + number;
+  link.hidden = false;
+  try {
+    let sha = params.get('sha');
+    if (!sha) {
+      const pr = await fetch('https://api.github.com/repos/' + repo + '/pulls/' + number, {cache:'no-store'});
+      if (!pr.ok) throw Error('GitHub API ' + pr.status);
+      sha = (await pr.json()).head.sha;
+    }
+    if (!/^[a-f0-9]{40}$/.test(sha)) throw Error('Неверная версия');
+    const root = 'https://raw.githubusercontent.com/' + repo + '/' + sha + '/';
+    const response = await fetch(root + 'index.html');
+    if (!response.ok) throw Error('index.html ' + response.status);
+    // Keep SVG fragment references local. A sandboxed srcdoc cannot rewrite its URL.
+    const html = (await response.text())
+      .replace(/(["'(])(?:\.\/)?(assets\/|shturval-presentation\.pdf)/g, '$1' + root + '$2')
+      .replace(/history\.replaceState\(/g, 'void(');
+    const slide = location.hash.slice(1);
+    const start = /^[\w-]+$/.test(slide) ? '<script>location.hash="' + slide + '"<\/script>' : '';
+    frame.onload = () => frame.focus();
+    frame.srcdoc = html.replace(/<head>/i, '<head>' + start);
+    document.title = info.textContent = 'Превью PR #' + number + ' · ' + sha.slice(0,7);
+  } catch (error) {
+    info.textContent = 'Не удалось загрузить PR #' + number + ' (' + error.message + '). Обнови страницу.';
+  }
+})();
+</script>
+</html>
