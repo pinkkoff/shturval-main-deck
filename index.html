@@ -1139,14 +1139,13 @@ a.card.go:hover { background-color: rgba(52,52,52,.5); }
 .stk-bottom span { text-align: center; padding: 14px; color: var(--muted); box-shadow: inset 0 0 0 1.5px rgba(28,242,222,.35); background: transparent; }
 
 /* Архитектура */
-.arch2 { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 56px; flex: 1; margin-top: 36px; margin-bottom: 40px; min-height: 0; }
-.arch-side { display: flex; flex-direction: column; gap: 28px; }
+#arch .h2, #arch .lead { max-width: none; }
+#arch .lead { font-size: 27px; }
+#arch .diagram { margin: auto 0; }
+#arch .diagram svg { height: auto; }
 .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .plain li { font-size: 19px; line-height: 1.45; color: var(--muted); }
 .plain li b { color: var(--ink); }
-.capi { margin-top: auto; padding: 20px 24px; background: var(--tint); border-radius: 14px; }
-.capi p:last-child { font-size: 17px; line-height: 1.45; color: var(--muted); margin-top: 8px; }
-.arch2 .diagram svg { height: 100%; }
 
 /* Vendor-agnostic */
 
@@ -1947,76 +1946,125 @@ a.go:focus-visible, .ip > div:focus-visible { outline-color: var(--shturval); ou
 
 <section class="slide g-blue" id="arch" data-title="Архитектура">
   <div class="top"><div class="eyebrow"><span class="n">01</span>Enterprise во&nbsp;всём · архитектура</div><img src="assets/shturval-horizontal-on-dark.svg" alt="Штурвал" class="logo"></div>
-  <h2 class="h2 rv" style="max-width:none">Один кластер управления <span class="hl">на&nbsp;500+ клиентских</span></h2>
-  <div class="arch2">
-    <div class="arch-side">
-      <ul class="plain rv" style="--d:60ms">
-        <li><b class="ll">Два уровня</b>Кластер управления создаёт и&nbsp;обслуживает клиентские кластеры, держит доступы, метрики и&nbsp;логи.</li>
-        <li><b class="ll">Клиентские кластеры независимы</b>Свои версии Kubernetes, окна обновлений и&nbsp;сетевые сегменты.</li>
-        <li><b class="ll">Встраивается в&nbsp;ваш ИТ-ландшафт</b>Каталог пользователей, IdP, SIEM, виртуализация и&nbsp;Git подключаются к&nbsp;кластеру управления один раз сразу для&nbsp;всех кластеров.</li>
-        <li><b class="ll">Ванильный API</b>CNCF-сертифицированный Kubernetes: kubectl, Lens и&nbsp;ваши чарты работают как&nbsp;есть.</li>
-      </ul>
-      <div class="capi rv" style="--d:120ms">
-        <p class="k">В&nbsp;основе Cluster API</p>
-        <p>Стандарт Kubernetes-сообщества для&nbsp;управления жизненным циклом кластеров, доработанный нами. Этот подход выбирают большинство крупнейших компаний: Т-Банк, Wildberries, Авито, Ozon, VMware Tanzu и&nbsp;др.</p>
-      </div>
-    </div>
-    <div class="diagram rv" style="--d:160ms">
-      <svg viewBox="0 0 1000 640" role="img" aria-label="Схема: корпоративные системы подключены к кластеру управления, который управляет клиентскими кластерами в доверенном и изолированном сегментах поверх инфраструктуры">
-        <defs>
-          <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1cf2de"/></marker>
-          <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#919191"/></marker>
-          <linearGradient id="mga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#085a53"/><stop offset="1" stop-color="#03211e"/></linearGradient>
-        </defs>
-        <text x="0" y="22" fill="#919191" font-size="13" font-weight="700" letter-spacing="1.5">КОРПОРАТИВНЫЕ СИСТЕМЫ</text>
-        <g font-size="15" font-weight="700" fill="#fff">
-          <rect x="0" y="40" width="240" height="54" rx="12" fill="#141414" stroke="#2c2c2c"/><text x="20" y="64">AD / LDAP</text><text x="20" y="84" fill="#919191" font-size="13" font-weight="500">пользователи и группы</text>
-          <rect x="0" y="104" width="240" height="54" rx="12" fill="#141414" stroke="#2c2c2c"/><text x="20" y="128">IdP: Keycloak, Blitz</text><text x="20" y="148" fill="#919191" font-size="13" font-weight="500">единый вход по OIDC</text>
-          <rect x="0" y="168" width="240" height="54" rx="12" fill="#141414" stroke="#2c2c2c"/><text x="20" y="192">SIEM · syslog</text><text x="20" y="212" fill="#919191" font-size="13" font-weight="500">аудит всех действий</text>
-          <rect x="0" y="232" width="240" height="54" rx="12" fill="#141414" stroke="#2c2c2c"/><text x="20" y="256">Виртуализация и облака</text><text x="20" y="276" fill="#919191" font-size="13" font-weight="500">создание ВМ через API</text>
-          <rect x="0" y="296" width="240" height="54" rx="12" fill="#141414" stroke="#2c2c2c"/><text x="20" y="320">Git · CI/CD</text><text x="20" y="340" fill="#919191" font-size="13" font-weight="500">GitOps через Argo CD</text>
-          <rect x="0" y="360" width="240" height="54" rx="12" fill="#141414" stroke="#2c2c2c"/><text x="20" y="384">Оповещения</text><text x="20" y="404" fill="#919191" font-size="13" font-weight="500">Email, Telegram, Webhook</text>
+  <h2 class="h2 rv">Одна точка управления для <span class="hl">500+&nbsp;кластеров</span></h2>
+  <p class="lead rv" style="--d:60ms">Штурвал разворачивает кластеры на&nbsp;вашей инфраструктуре. Можно сразу запускать приложения и&nbsp;ML-задачи.</p>
+  <div class="diagram rv" style="--d:140ms">
+    <svg viewBox="0 0 1680 600" role="img" aria-label="Корпоративные системы подключают один раз к кластеру управления Штурвала. Он управляет и кластерами в доверенном и изолированном сегментах, и ML-кластерами на GPU-серверах. В каждом кластере уже есть Kubernetes, сеть, сбор метрик и логов, политики безопасности.">
+      <defs>
+        <linearGradient id="arch-hub" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#085a53"/><stop offset="1" stop-color="#021816"/>
+        </linearGradient>
+        <linearGradient id="arch-zoom">
+          <stop stop-color="#1cf2de" stop-opacity=".22"/><stop offset="1" stop-color="#1cf2de" stop-opacity=".025"/>
+        </linearGradient>
+        <!-- Один круг на кластер. В каждом блоке 5 × 5 кластеров. -->
+        <circle id="arch-cluster" r="6"/>
+        <g id="arch-row">
+          <use href="#arch-cluster"/><use href="#arch-cluster" x="19"/><use href="#arch-cluster" x="38"/>
+          <use href="#arch-cluster" x="57"/><use href="#arch-cluster" x="76"/>
         </g>
-        <g fill="none" stroke="#1cf2de" stroke-width="1.6" opacity=".75">
-          <path d="M242 67 H285 V110"/><path d="M242 131 H285"/><path d="M242 195 H285 V150"/><path d="M242 259 H285 V150"/><path d="M242 323 H285 V150"/><path d="M242 387 H285 V150"/>
-          <path d="M285 110 V150 H326" marker-end="url(#aa)"/>
+        <g id="arch-block">
+          <use href="#arch-row"/><use href="#arch-row" y="19"/><use href="#arch-row" y="38"/>
+          <use href="#arch-row" y="57"/><use href="#arch-row" y="76"/>
         </g>
-        <rect x="330" y="60" width="330" height="150" rx="20" fill="url(#mga)" stroke="#13a99c"/>
-        <text x="495" y="100" text-anchor="middle" fill="#1cf2de" font-size="15" font-weight="700" letter-spacing="1.5">КЛАСТЕР УПРАВЛЕНИЯ</text>
-        <text x="495" y="134" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">GUI · CLI · REST API · RBAC</text>
-        <text x="495" y="160" text-anchor="middle" fill="#b9b9b9" font-size="14">Cluster API · метрики · логи · аудит</text>
-        <text x="495" y="184" text-anchor="middle" fill="#b9b9b9" font-size="14">обновления · политики</text>
-        <rect x="760" y="90" width="230" height="80" rx="16" fill="none" stroke="#919191" stroke-dasharray="6 6"/>
-        <text x="875" y="125" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Mgmt-DR</text>
-        <text x="875" y="150" text-anchor="middle" fill="#919191" font-size="13">резервная площадка</text>
-        <line x1="662" y1="130" x2="756" y2="130" stroke="#919191" stroke-dasharray="4 5" marker-end="url(#ag)"/>
-        <text x="709" y="118" text-anchor="middle" fill="#919191" font-size="13">sync</text>
-        <path d="M490 212 V282" fill="none" stroke="#1cf2de" stroke-width="2" marker-end="url(#aa)"/>
-        <path d="M560 212 V250 H830 V282" fill="none" stroke="#1cf2de" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#aa)"/>
-        <text x="840" y="240" fill="#1cf2de" font-size="13" font-weight="700">односторонний доступ</text>
-        <rect x="330" y="288" width="320" height="210" rx="18" fill="#0b0b0b" stroke="#262626"/>
-        <text x="350" y="320" fill="#b9b9b9" font-size="13" font-weight="700" letter-spacing="1.5">ДОВЕРЕННЫЙ СЕГМЕНТ</text>
-        <g font-size="15" fill="#fff" font-weight="700" text-anchor="middle">
-          <rect x="350" y="338" width="88" height="66" rx="10" fill="#171717"/><text x="394" y="366">dev</text><text x="394" y="388" fill="#919191" font-weight="500" font-size="13">K8s 1.31</text>
-          <rect x="446" y="338" width="88" height="66" rx="10" fill="#171717"/><text x="490" y="366">test</text><text x="490" y="388" fill="#919191" font-weight="500" font-size="13">K8s 1.32</text>
-          <rect x="542" y="338" width="88" height="66" rx="10" fill="#06302c"/><text x="586" y="366">ml-gpu</text><text x="586" y="388" fill="#1cf2de" font-weight="500" font-size="13">Kubeflow</text>
-          <rect x="350" y="414" width="88" height="62" rx="10" fill="#171717"/><text x="394" y="450">prod-1</text>
-          <rect x="446" y="414" width="88" height="62" rx="10" fill="#171717"/><text x="490" y="450">prod-2</text>
-          <rect x="542" y="414" width="88" height="62" rx="10" fill="none" stroke="#333" stroke-dasharray="5 5"/><text x="586" y="450" fill="#919191">… 500+</text>
+        <g id="arch-bank">
+          <use href="#arch-block"/><use href="#arch-block" x="103"/><use href="#arch-block" x="206"/>
+          <use href="#arch-block" x="309"/><use href="#arch-block" x="412"/>
         </g>
-        <rect x="670" y="288" width="320" height="210" rx="18" fill="#021412" stroke="#0b5e57" stroke-dasharray="8 6"/>
-        <text x="690" y="320" fill="#1cf2de" font-size="13" font-weight="700" letter-spacing="1.5">ИЗОЛИРОВАННЫЙ СЕГМЕНТ</text>
-        <g font-size="15" fill="#fff" font-weight="700" text-anchor="middle">
-          <rect x="690" y="338" width="136" height="66" rx="10" fill="#171717"/><text x="758" y="366">pci-dss</text><text x="758" y="388" fill="#919191" font-weight="500" font-size="13">свои политики ИБ</text>
-          <rect x="836" y="338" width="136" height="66" rx="10" fill="#171717"/><text x="904" y="366">prod-closed</text><text x="904" y="388" fill="#919191" font-weight="500" font-size="13">отдельный контур</text>
-          <text x="830" y="452" fill="#b9b9b9" font-weight="500" font-size="14">свои требования ИБ на сегмент</text>
+      </defs>
+
+      <text y="47" fill="#fff" font-size="24" font-weight="700">Подключаете один раз</text>
+      <g font-size="23" font-weight="700" fill="#fff">
+        <text y="125">AD / LDAP</text>
+        <text y="217">Keycloak, Blitz</text>
+        <text y="309">Virtualization</text>
+        <text y="401">Git</text>
+        <text y="493">SIEM</text>
+      </g>
+      <g font-size="20" fill="#b9b9b9">
+        <text y="154">Пользователи и группы</text>
+        <text y="246">Единый вход</text>
+        <text y="338">Создание машин</text>
+        <text y="430">Доставка приложений</text>
+        <text y="522">Аудит действий</text>
+      </g>
+      <g stroke="#18877e" stroke-width="2" fill="none">
+        <path d="M278 129 C360 129 335 271 403 271"/>
+        <path d="M278 221 C346 221 338 292 403 292"/>
+        <path d="M278 313 H403"/>
+        <path d="M278 405 C346 405 338 334 403 334"/>
+        <path d="M278 497 C360 497 335 355 403 355"/>
+      </g>
+      <g fill="#1cf2de">
+        <circle cx="278" cy="129" r="4"/>
+        <circle cx="278" cy="221" r="4"/>
+        <circle cx="278" cy="313" r="4"/>
+        <circle cx="278" cy="405" r="4"/>
+        <circle cx="278" cy="497" r="4"/>
+      </g>
+
+      <g stroke="#1cf2de" stroke-width="2" fill="none">
+        <path d="M583 279 C646 279 622 120 670 120"/>
+        <path d="M583 302 C635 302 628 223 670 223"/>
+        <path d="M583 324 C635 324 628 379 670 379"/>
+        <path d="M583 347 C648 347 617 535 670 535" stroke-dasharray="7 6"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="493" y="120" fill="#fff" font-size="24" font-weight="700">Кластер управления</text>
+        <text x="493" y="154" fill="#b9b9b9" font-size="20">GUI · CLI · REST API</text>
+        <path d="M455 220H531L586 275V351L531 406H455L400 351V275Z" fill="url(#arch-hub)" stroke="#1cf2de" stroke-width="2"/>
+        <image href="assets/shturval-sign.svg" x="443" y="264" width="100" height="98"/>
+        <g fill="#b9b9b9" font-size="20">
+          <text x="485" y="468">Создаёте кластеры,</text>
+          <text x="485" y="499">назначаете права,</text>
+          <text x="485" y="530">видите метрики и логи</text>
         </g>
-        <rect x="330" y="540" width="660" height="70" rx="16" fill="#0b0b0b" stroke="#222"/>
-        <text x="350" y="580" fill="#919191" font-size="13" font-weight="700" letter-spacing="1.5">ИНФРАСТРУКТУРА</text>
-        <text x="530" y="581" fill="#b9b9b9" font-size="15" font-weight="700">Виртуализация · bare metal · облако</text>
-        <line x1="490" y1="500" x2="490" y2="536" stroke="#454545" stroke-dasharray="3 4"/><line x1="830" y1="500" x2="830" y2="536" stroke="#454545" stroke-dasharray="3 4"/>
-      </svg>
-    </div>
+      </g>
+
+      <g transform="translate(690 0)">
+        <g fill="#fff" font-size="24" font-weight="700">
+          <text y="47">Доверенный сегмент</text>
+          <text y="313">ML-кластеры на GPU-серверах</text>
+          <text y="469">Изолированный сегмент</text>
+        </g>
+        <g fill="#11a599">
+          <use href="#arch-bank" y="82"/>
+          <use href="#arch-bank" y="185"/>
+        </g>
+        <use href="#arch-bank" y="341" fill="#1cf2de"/>
+        <use href="#arch-bank" y="497" fill="#0b3a36" stroke="#1cf2de" stroke-width="1.5"/>
+      </g>
+
+      <!-- Увеличенный фрагмент одного из клиентских кластеров -->
+      <path d="M1178 211L1290 88V526L1178 235Z" fill="url(#arch-zoom)"/>
+      <path d="M1178 211L1290 88M1178 235L1290 526" stroke="#1cf2de" stroke-opacity=".65"/>
+      <circle cx="1178" cy="223" r="12" fill="#1cf2de" stroke="#000" stroke-width="3"/>
+      <path d="M1290 88L1334 44H1634L1678 88V526L1634 570H1334L1290 526Z" stroke="#1cf2de" stroke-width="1.5" fill="#031817"/>
+      <text x="1484" y="107" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">В каждом кластере</text>
+      <path d="M1326 136H1642" stroke="#14615a"/>
+      <g transform="translate(1326 0)">
+        <image href="assets/oss/kubernetes.svg" y="168" width="40" height="40"/>
+        <image href="assets/oss/cilium.svg" y="242" width="40" height="40"/>
+        <image href="assets/oss/victoriametrics.svg" y="316" width="40" height="40"/>
+        <image href="assets/oss/vector.svg" y="390" width="40" height="40"/>
+        <image href="assets/oss/kyverno.svg" y="464" width="40" height="40"/>
+        <g fill="#fff" font-size="22" font-weight="700">
+          <text x="60" y="183">Kubernetes</text>
+          <text x="60" y="257">Cilium</text>
+          <text x="60" y="331">VictoriaMetrics Agent</text>
+          <text x="60" y="405">Vector</text>
+          <text x="60" y="479">Kyverno</text>
+        </g>
+        <g fill="#b9b9b9" font-size="19">
+          <text x="60" y="211">Запуск приложений</text>
+          <text x="60" y="285">Сеть</text>
+          <text x="60" y="359">Сбор метрик</text>
+          <text x="60" y="433">Сбор логов</text>
+          <text x="60" y="507">Политики безопасности</text>
+        </g>
+        <text x="158" y="544" text-anchor="middle" fill="#fff" font-size="20">и другие</text>
+      </g>
+    </svg>
   </div>
   <div class="foot"><span></span><span class="pg"></span></div>
 </section>
