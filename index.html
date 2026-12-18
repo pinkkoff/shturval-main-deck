@@ -1957,8 +1957,8 @@ a.go:focus-visible, .ip > div:focus-visible { outline-color: var(--shturval); ou
         <linearGradient id="arch-zoom">
           <stop stop-color="#1cf2de" stop-opacity=".22"/><stop offset="1" stop-color="#1cf2de" stop-opacity=".025"/>
         </linearGradient>
-        <!-- Один восьмиугольник на кластер. В каждом блоке 5 × 5 кластеров. -->
-        <path id="arch-cluster" d="M-2.5 -6H2.5L6 -2.5V2.5L2.5 6H-2.5L-6 2.5V-2.5Z"/>
+        <!-- Один круг на кластер. В каждом блоке 5 × 5 кластеров. -->
+        <circle id="arch-cluster" r="6"/>
         <g id="arch-row">
           <use href="#arch-cluster"/><use href="#arch-cluster" x="19"/><use href="#arch-cluster" x="38"/>
           <use href="#arch-cluster" x="57"/><use href="#arch-cluster" x="76"/>
@@ -2038,7 +2038,7 @@ a.go:focus-visible, .ip > div:focus-visible { outline-color: var(--shturval); ou
       <!-- Увеличенный фрагмент одного из клиентских кластеров -->
       <path d="M1178 211L1290 88V526L1178 235Z" fill="url(#arch-zoom)"/>
       <path d="M1178 211L1290 88M1178 235L1290 526" stroke="#1cf2de" stroke-opacity=".65"/>
-      <path d="M1173 211H1183L1190 218V228L1183 235H1173L1166 228V218Z" fill="#1cf2de" stroke="#000" stroke-width="3"/>
+      <circle cx="1178" cy="223" r="12" fill="#1cf2de" stroke="#000" stroke-width="3"/>
       <path d="M1290 88L1334 44H1634L1678 88V526L1634 570H1334L1290 526Z" stroke="#1cf2de" stroke-width="1.5" fill="#031817"/>
       <text x="1484" y="107" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">В каждом кластере</text>
       <path d="M1326 136H1642" stroke="#14615a"/>
