@@ -1,0 +1,17 @@
+name: Slides
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Открыть слайды
+        env:
+          PR: ${{ github.event.number }}
+        run: |
+          if [[ "$PR" =~ ^[1-9][0-9]*$ ]]; then
+            echo "### [Открыть презентацию](https://pinkkoff.github.io/shturval-main-deck/preview.html?pr=$PR)" >> "$GITHUB_STEP_SUMMARY"
+          fi

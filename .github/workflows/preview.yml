@@ -1,32 +1,36 @@
 name: Превью презентации
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_run:
+    workflows: [Slides]
+    types: [requested]
+  # Recover missed events, including PRs with merge conflicts or pending approval.
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
-    inputs:
-      pr:
-        description: Номер PR
-        required: true
-        type: string
 permissions:
   pull-requests: read
   statuses: write
+concurrency: slides-preview-publisher
 jobs:
   preview:
     runs-on: ubuntu-latest
     steps:
-      # Never checkout or run code from the PR with this token.
-      - name: Добавить ссылку на слайды
+      # No checkout, artifacts or event payload. Fork workflow runs may omit PR numbers.
+      - name: Добавить ссылки на слайды
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number || inputs.pr }}
         run: |
           set -euo pipefail
-          [[ "$PR" =~ ^[1-9][0-9]*$ ]]
-          sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .head.sha)
-          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
-          url="https://pinkkoff.github.io/shturval-main-deck/preview.html?pr=$PR&sha=$sha"
-          echo "### [Открыть презентацию из PR #$PR]($url)" >> "$GITHUB_STEP_SUMMARY"
-          gh api --silent --method POST "repos/$GITHUB_REPOSITORY/statuses/$sha" \
-            -f state=success -f context='Slides preview' -f target_url="$url" \
-            -f description='Открыть презентацию → Details'
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api --paginate "$repo/pulls?state=open&per_page=100" --jq '.[] | [.number,.head.sha] | @tsv' |
+          while read -r pr sha; do
+            [[ "$pr" =~ ^[1-9][0-9]*$ && "$sha" =~ ^[a-f0-9]{40}$ ]]
+            url="https://pinkkoff.github.io/shturval-main-deck/preview.html?pr=$pr&sha=$sha"
+            echo "### [Открыть презентацию из PR #$pr]($url)" >> "$GITHUB_STEP_SUMMARY"
+            current=$(gh api "$repo/commits/$sha/status" --jq '.statuses[] | select(.context=="Slides preview" and .state=="success") | .target_url')
+            if [[ "$current" != "$url" ]]; then
+              gh api --silent --method POST "$repo/statuses/$sha" \
+                -f state=success -f context='Slides preview' -f target_url="$url" \
+                -f description='Открыть презентацию → Details'
+            fi
+          done
